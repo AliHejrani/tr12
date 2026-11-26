@@ -1,0 +1,32 @@
+:root { --bg: #faf7f5; --card: #fff; --ink: #1d1a19; --muted: #7a706c; --accent: #b3202c; --line: #e4dcd8; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #151211; --card: #221e1c; --ink: #f2ecea; --muted: #a89d98; --accent: #d9414e; --line: #3a3330; }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font-family: system-ui, "Segoe UI", Tahoma, sans-serif; }
+#start, #player { max-width: 34rem; margin: 0 auto; min-height: 100%; padding: calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom)); }
+#start { display: flex; flex-direction: column; justify-content: center; gap: 12px; text-align: center; }
+#player { display: flex; flex-direction: column; gap: 12px; height: 100%; }
+button, select { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; }
+button { cursor: pointer; touch-action: manipulation; }
+button:disabled { opacity: .4; cursor: default; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
+button.big { font-size: 1.3rem; padding: 20px; }
+button.ghost { background: transparent; padding: 8px 12px; font-size: .9rem; }
+.muted { color: var(--muted); font-size: .85rem; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.where { display: flex; flex-direction: column; text-align: left; }
+progress { width: 100%; height: 6px; accent-color: var(--accent); }
+#card { flex: 1; min-height: 0; overflow: auto; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 20px; display: flex; flex-direction: column; text-align: center; }
+#card > :first-child { margin-top: auto; }
+#card > :last-child { margin-bottom: auto; }
+#card.waiting { cursor: pointer; }
+.line p { margin: 8px 0; line-height: 1.6; overflow-wrap: anywhere; }
+#fa { font-size: 1.5rem; }
+#tr { font-size: 1.8rem; font-weight: 700; }
+#tr-line { border-top: 1px solid var(--line); margin-top: 16px; padding-top: 12px; }
+#msg { color: var(--accent); min-height: 1.4em; margin: 12px 0 0; }
+#key { margin: 4px 0 0; }
+footer { display: flex; flex-direction: column; gap: 10px; }
+.nav { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
