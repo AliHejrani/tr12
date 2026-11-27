@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#b3202c">
+<title>درس ۱ ترکی</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-title" content="ترکی ۱">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section id="start">
+  <h1>درس ۱ ترکی</h1>
+  <label for="from">شروع از بخش</label>
+  <select id="from"></select>
+  <button id="resume" class="primary" hidden></button>
+  <button id="begin" class="primary">شروع</button>
+  <p id="note" class="muted"></p>
+</section>
+
+<main id="player" hidden>
+  <header>
+    <button id="home" class="ghost">فهرست</button>
+    <div class="where"><span id="section"></span><span id="count" class="muted"></span></div>
+  </header>
+  <progress id="bar" max="1" value="0"></progress>
+
+  <div id="card">
+    <div class="line">
+      <p id="fa" dir="rtl" lang="fa"></p>
+      <button id="again-fa" class="ghost">🔊 فارسی</button>
+    </div>
+    <div class="line" id="tr-line">
+      <p id="tr" dir="ltr" lang="tr"></p>
+    </div>
+    <p id="msg" role="status"></p>
+    <p id="key" class="muted" dir="ltr"></p>
+  </div>
+
+  <footer>
+    <button id="show" class="primary big">نمایش و پخش ترکی</button>
+    <button id="again-tr" class="primary big">🔊 دوباره ترکی</button>
+    <div class="nav">
+      <button id="prev">قبلی</button>
+      <button id="next">بعدی</button>
+    </div>
+  </footer>
+</main>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
