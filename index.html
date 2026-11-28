@@ -15,16 +15,16 @@
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--ink); font-family: system-ui, "Segoe UI", Tahoma, sans-serif; }
-  main { max-width: 42rem; margin: 0 auto; padding: calc(16px + env(safe-area-inset-top)) 12px calc(16px + env(safe-area-inset-bottom)); }
-  h1 { text-align: center; font-size: 1.3rem; margin: 0 0 12px; }
-  /* compact tiles: 40 to 50 lessons, two across on a phone */
-  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); }
-  a { display: flex; flex-direction: column; justify-content: center; height: 100%; text-align: center; text-decoration: none;
-      color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 8px 6px; line-height: 1.5; }
-  a:active, a:focus-visible { border-color: var(--accent); }
-  b { color: var(--accent); font-size: 1rem; }
-  span { font-size: .9rem; overflow-wrap: anywhere; }
-  small { color: var(--muted); font-size: .75rem; }
+  main { max-width: 34rem; margin: 0 auto; padding: calc(12px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom)); }
+  h1 { font-size: 1.15rem; margin: 0 4px 8px; }
+  /* one small line per lesson, 40 to 50 of them: the page just scrolls */
+  ul { list-style: none; margin: 0; padding: 0; background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  li + li { border-top: 1px solid var(--line); }
+  a { display: flex; align-items: baseline; gap: 10px; padding: 8px 12px; text-decoration: none; color: inherit; line-height: 1.7; }
+  a:active, a:focus-visible { background: var(--line); }
+  b { color: var(--accent); font-size: .95rem; min-width: 3.8em; }
+  span { flex: 1; min-width: 0; text-align: right; font-size: .9rem; overflow-wrap: anywhere; }
+  small { margin-inline-start: auto; color: var(--muted); font-size: .75rem; white-space: nowrap; }
 </style>
 </head>
 <body>

@@ -17,6 +17,11 @@ button.ghost { background: transparent; padding: 8px 12px; font-size: .9rem; }
 .muted { color: var(--muted); font-size: .85rem; }
 header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .where { display: flex; flex-direction: column; text-align: left; }
+.tools { display: flex; align-items: center; gap: 8px; }
+.to-list { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; flex: none; color: var(--accent); border: 1px solid var(--line); border-radius: 14px; }
+.to-list svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#start { position: relative; }
+#start > .to-list { position: absolute; top: calc(12px + env(safe-area-inset-top)); right: 16px; }
 progress { width: 100%; height: 6px; accent-color: var(--accent); }
 #card { flex: 1; min-height: 0; overflow: auto; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 20px; display: flex; flex-direction: column; text-align: center; }
 #card > :first-child { margin-top: auto; }
@@ -24,6 +29,7 @@ progress { width: 100%; height: 6px; accent-color: var(--accent); }
 #card.waiting { cursor: pointer; }
 .line p { margin: 8px 0; line-height: 1.6; overflow-wrap: anywhere; }
 #fa { font-size: 1.5rem; }
+.line #na { display: inline-block; align-self: center; border: 1px solid var(--accent); color: var(--accent); border-radius: 999px; padding: 0 12px; font-size: .85rem; }
 #tr { font-size: 1.8rem; font-weight: 700; }
 #tr-line { border-top: 1px solid var(--line); margin-top: 16px; padding-top: 12px; }
 #msg { color: var(--accent); min-height: 1.4em; margin: 12px 0 0; }
