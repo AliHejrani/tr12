@@ -2,7 +2,7 @@
 // Flow per sentence: Persian audio -> wait for a tap -> Turkish text + audio (replay at will) -> next.
 const $ = (id) => document.getElementById(id);
 const { cards, sections } = window.LESSON;
-const STORE = "tr12.index";
+const STORE = `${window.LESSON.code.toLowerCase()}.index`;
 const audio = new Audio();
 const num = (n) => n.toLocaleString("fa-IR");
 let index = 0;
@@ -12,15 +12,15 @@ let playing = 0; // id of the latest play request; errors from older ones are ig
 const load = () => { try { return Number(localStorage.getItem(STORE)) || 0; } catch { return 0; } };
 const save = (i) => { try { localStorage.setItem(STORE, String(i)); } catch { /* private mode */ } };
 
+// label for what the teacher's audio does not have ("" when both clips exist)
+const gap = (c) => c.faAudio && c.trAudio ? "" : c.trAudio ? "بدون فارسی" : c.faAudio ? "بدون ترکی" : "بدون صدا";
+
 function play(lang) {
   const id = ++playing;
   audio.pause();
-  const src = cards[index][lang + "Audio"];
-  if (!src) {
-    $("msg").textContent = lang === "fa" ? "صدای فارسی این جمله موجود نیست." : "صدای ترکی این جمله موجود نیست.";
-    return;
-  }
   $("msg").textContent = "";
+  const src = cards[index][lang + "Audio"];
+  if (!src) return; // the card already says so
   audio.src = src;
   audio.play().catch(() => {
     if (id === playing) $("msg").textContent = "پخش نشد؛ دکمهٔ صدا را بزن.";
@@ -39,10 +39,13 @@ function render() {
   const unconfirmed = c.unconfirmed.length ? " · صدا هنوز تأیید نشده" : "";
   $("key").textContent = c.key + unconfirmed;
   $("card").classList.toggle("waiting", !revealed);
+  $("na").textContent = gap(c);
+  $("na").hidden = !gap(c);
   $("show").hidden = revealed;
-  $("again-tr").hidden = !revealed;
-  $("again-tr").disabled = !c.trAudio;
-  $("again-fa").disabled = !c.faAudio;
+  $("show").textContent = c.trAudio ? "نمایش و پخش ترکی" : "نمایش ترکی";
+  // no clip, no player
+  $("again-tr").hidden = !revealed || !c.trAudio;
+  $("again-fa").hidden = !c.faAudio;
   $("prev").disabled = index === 0;
   $("next").textContent = index === cards.length - 1 ? "پایان" : "بعدی";}
 
@@ -80,9 +83,13 @@ function home() {
   $("begin").classList.toggle("primary", !has);
 }
 
+// the lesson list is one folder up on the web; the Android app has no list
+if (location.protocol.startsWith("http")) document.querySelectorAll(".to-list").forEach((a) => { a.hidden = false; });
 sections.forEach((title, i) => $("from").add(new Option(title, i)));
-const missing = cards.reduce((n, c) => n + !c.faAudio + !c.trAudio, 0);
-$("note").textContent = `${num(cards.length)} جمله` + (missing ? ` · ${num(missing)} فایل صدا موجود نیست` : "");
+const gaps = {};
+cards.map(gap).filter(Boolean).forEach((g) => { gaps[g] = (gaps[g] || 0) + 1; });
+$("note").textContent = [`${num(cards.length)} جمله`,
+  ...Object.entries(gaps).map(([g, n]) => `${num(n)} جمله ${g}`)].join(" · ");
 
 $("begin").onclick = () => open(cards.findIndex((c) => c.section === Number($("from").value)));
 $("resume").onclick = () => open(load());

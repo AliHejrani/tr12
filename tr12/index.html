@@ -15,6 +15,7 @@
 <body>
 
 <section id="start">
+  <a class="to-list" href="../" aria-label="فهرست درس‌ها" title="فهرست درس‌ها" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8M5.5 9.5V21H10v-6h4v6h4.5V9.5"/></svg></a>
   <h1>درس ۱۲ ترکی</h1>
   <label for="from">شروع از بخش</label>
   <select id="from"></select>
@@ -25,7 +26,10 @@
 
 <main id="player" hidden>
   <header>
-    <button id="home" class="ghost">فهرست</button>
+    <div class="tools">
+      <a class="to-list" href="../" aria-label="فهرست درس‌ها" title="فهرست درس‌ها" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8M5.5 9.5V21H10v-6h4v6h4.5V9.5"/></svg></a>
+      <button id="home" class="ghost">بخش‌ها</button>
+    </div>
     <div class="where"><span id="section"></span><span id="count" class="muted"></span></div>
   </header>
   <progress id="bar" max="1" value="0"></progress>
@@ -34,6 +38,7 @@
     <div class="line">
       <p id="fa" dir="rtl" lang="fa"></p>
       <button id="again-fa" class="ghost">🔊 فارسی</button>
+      <p id="na" hidden></p>
     </div>
     <div class="line" id="tr-line">
       <p id="tr" dir="ltr" lang="tr"></p>
