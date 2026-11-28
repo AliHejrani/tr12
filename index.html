@@ -15,25 +15,26 @@
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--ink); font-family: system-ui, "Segoe UI", Tahoma, sans-serif; }
-  main { max-width: 34rem; margin: 0 auto; padding: calc(24px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom)); }
-  h1 { text-align: center; font-size: 1.6rem; margin: 0 0 20px; }
-  ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
-  a { display: grid; gap: 4px; text-align: center; text-decoration: none; color: inherit; background: var(--card);
-      border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
+  main { max-width: 42rem; margin: 0 auto; padding: calc(16px + env(safe-area-inset-top)) 12px calc(16px + env(safe-area-inset-bottom)); }
+  h1 { text-align: center; font-size: 1.3rem; margin: 0 0 12px; }
+  /* compact tiles: 40 to 50 lessons, two across on a phone */
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); }
+  a { display: flex; flex-direction: column; justify-content: center; height: 100%; text-align: center; text-decoration: none;
+      color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 8px 6px; line-height: 1.5; }
   a:active, a:focus-visible { border-color: var(--accent); }
-  b { color: var(--accent); font-size: 1.2rem; }
-  span { font-size: 1.1rem; }
-  small { color: var(--muted); }
+  b { color: var(--accent); font-size: 1rem; }
+  span { font-size: .9rem; overflow-wrap: anywhere; }
+  small { color: var(--muted); font-size: .75rem; }
 </style>
 </head>
 <body>
 <main>
   <h1>درس‌های ترکی</h1>
   <ul>
-    <li><a href="tr01/"><b>درس ۱ ترکی</b><span dir="ltr" lang="tr">Selamlaşma</span><small>۱۶۴ جمله</small></a></li>
-    <li><a href="tr05/"><b>درس ۵ ترکی</b><span dir="ltr" lang="tr">İstemek</span><small>۲۷۴ جمله</small></a></li>
-    <li><a href="tr12/"><b>درس ۱۲ ترکی</b><span dir="ltr" lang="tr">Meslekler</span><small>۲۷۰ جمله</small></a></li>
-    <li><a href="tr13/"><b>درس ۱۳ ترکی</b><span dir="ltr" lang="tr">Dış Görünüş</span><small>۱۴۳ جمله</small></a></li>
+    <li><a href="tr01/"><b>درس ۱</b><span dir="ltr" lang="tr">Selamlaşma</span><small>۱۶۴ جمله</small></a></li>
+    <li><a href="tr05/"><b>درس ۵</b><span dir="ltr" lang="tr">İstemek</span><small>۲۷۴ جمله</small></a></li>
+    <li><a href="tr12/"><b>درس ۱۲</b><span dir="ltr" lang="tr">Meslekler</span><small>۲۷۰ جمله</small></a></li>
+    <li><a href="tr13/"><b>درس ۱۳</b><span dir="ltr" lang="tr">Dış Görünüş</span><small>۱۴۳ جمله</small></a></li>
   </ul>
 </main>
 </body>
